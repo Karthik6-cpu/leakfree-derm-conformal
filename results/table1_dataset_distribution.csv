@@ -1,0 +1,8 @@
+Class,Full_Name,Total_Images,Unique_Lesions,Clean_Train,Clean_Cal,Clean_Test
+akiec,Actinic Keratoses (akiec),327,228,244,49,34
+bcc,Basal Cell Carcinoma (bcc),514,327,358,67,89
+bkl,Benign Keratosis (bkl),1099,727,780,151,168
+df,Dermatofibroma (df),115,73,79,27,9
+mel,Melanoma (mel),1113,614,814,153,146
+nv,Melanocytic Nevi (nv),6705,5403,4769,962,974
+vasc,Vascular Lesions (vasc),142,98,101,20,21

@@ -1,0 +1,8 @@
+Class,Test_Support,Marginal_Cov_Pct,Mondrian_Cov_Pct,Marginal_Avg_SetSize,Mondrian_Avg_SetSize,Mondrian_Threshold_q
+akiec,34,76.47,88.24,2.76,3.85,0.9565
+bcc,89,58.43,89.89,2.76,3.99,0.9779
+bkl,168,83.33,91.67,2.27,3.12,0.9665
+df,9,66.67,100.0,3.22,4.0,0.9806
+mel,146,91.1,96.58,2.01,2.55,0.9449
+nv,974,95.89,87.99,1.48,2.13,0.6663
+vasc,21,80.95,76.19,1.29,1.43,0.662

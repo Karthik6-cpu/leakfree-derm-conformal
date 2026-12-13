@@ -1,0 +1,36 @@
+======================================================================
+ICCICT 2K27 PAPER RESULTS SUMMARY (READY FOR MANUSCRIPT TABLES & TEXT)
+======================================================================
+Dataset: HAM10000 (10015 dermoscopic images, 7470 unique lesions, 7 classes)
+Clean Lesion-Grouped Split: Train=7145, Cal=1429, Test=1441 (0.0% lesion overlap)
+Naive Random Split Leakage Rate: 40.60% of test images shared a lesion_id with train/cal
+Data-Leakage Inflation (ConvNeXt-Tiny): +-1.8% Accuracy, +-2.13% Macro-F1
+
+--- TABLE 2: MODEL BENCHMARK & LEAKAGE AUDIT ---
+     Architecture               Split  Params_M  Size_MB  Latency_ms  Train_Min  Accuracy_Pct  Macro_Precision_Pct  Macro_Recall_Pct  Macro_F1_Pct  Macro_AUC  ECE_Before  ECE_After  Temperature
+    ConvNeXt-Tiny  Naive_Random_Split     27.83   106.21        5.86      13.38         70.09                38.65             41.62         39.28     0.8852      0.1445     0.2769        0.050
+MobileNetV3-Large Clean_Grouped_Split      4.21    16.26        6.35      12.89         72.80                43.44             46.28         43.75     0.9163      0.1171     0.0466        0.703
+  EfficientNet-B0 Clean_Grouped_Split      4.02    15.61        8.41      13.19         73.21                47.26             47.10         46.25     0.9264      0.1092     0.0511        0.696
+    ConvNeXt-Tiny Clean_Grouped_Split     27.83   106.21        5.89      13.54         71.89                40.13             44.32         41.41     0.9018      0.1699     0.2561        0.050
+
+--- TABLE 3: CONFORMAL PREDICTION (EfficientNet-B0, Target Coverage = 90.0%) ---
+{
+  "target_coverage_pct": 90.0,
+  "marginal_overall_cov_pct": 90.77,
+  "mondrian_overall_cov_pct": 89.31,
+  "marginal_worst_class_cov_pct": 58.43,
+  "mondrian_worst_class_cov_pct": 76.19,
+  "marginal_avg_set_size": 1.74,
+  "mondrian_avg_set_size": 2.45,
+  "mondrian_abstention_referral_pct": 77.79
+}
+
+Class  Test_Support  Marginal_Cov_Pct  Mondrian_Cov_Pct  Marginal_Avg_SetSize  Mondrian_Avg_SetSize  Mondrian_Threshold_q
+akiec            34             76.47             88.24                  2.76                  3.85                0.9565
+  bcc            89             58.43             89.89                  2.76                  3.99                0.9779
+  bkl           168             83.33             91.67                  2.27                  3.12                0.9665
+   df             9             66.67            100.00                  3.22                  4.00                0.9806
+  mel           146             91.10             96.58                  2.01                  2.55                0.9449
+   nv           974             95.89             87.99                  1.48                  2.13                0.6663
+ vasc            21             80.95             76.19                  1.29                  1.43                0.6620
+======================================================================
